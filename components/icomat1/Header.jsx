@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 const NAV_ITEMS = [
   { label: "Our Services", href: "/#solutions", hasMega: true },
   { label: "Our Work",     href: "/work" },
+  { label: "Tools",        href: "/tools" },
   { label: "About Us",     href: "/about-us" },
 ];
 

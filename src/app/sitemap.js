@@ -80,6 +80,7 @@ import {
   AI_AUTOMATION_SUB_PAGES,
 } from "../../lib/services/aiAutomationSubPages";
 import { getAllQatarAliasPaths } from "../../lib/qatarAliasRoutes";
+import { TOOLS_PARENT, TOOLS } from "../../lib/tools/toolsRegistry";
 
 /** Live case studies only (pages that call notFound() are excluded) */
 const CASE_STUDY_SLUGS = [
@@ -152,6 +153,11 @@ export default async function sitemap() {
 
   for (const path of canonicalWordpressPaths()) {
     urls.push(entry(path, "monthly", 0.85));
+  }
+
+  urls.push(entry(TOOLS_PARENT.path, "monthly", 0.82));
+  for (const tool of TOOLS) {
+    urls.push(entry(`${TOOLS_PARENT.path}/${tool.slug}`, "monthly", 0.8));
   }
 
   urls.push(entry(WEBSITE_DEVELOPMENT.path, "monthly", 0.9));
