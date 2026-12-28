@@ -22,8 +22,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const page = getCmsDevSubPage(slug);
   if (!page) return {};
+  const metaTitle = page.metadataTitle ?? page.title;
   return buildPageMetadata({
-    title: `${page.title} | ${CMS_DEV_PARENT.title}`,
+    title: page.metadataTitle
+      ? metaTitle
+      : `${page.title} | ${CMS_DEV_PARENT.title}`,
     description: page.description,
     path: `${CMS_DEV_PARENT.path}/${page.slug}`,
   });

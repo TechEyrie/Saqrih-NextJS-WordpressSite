@@ -37,7 +37,11 @@ export default function EcomDevSubServiceHomeClient({ page }) {
   return (
     <RetainedStyleServiceSubPage
       key={page.slug}
-      heroTitle={splitHeroTitle(page.heroTitle)}
+      heroTitle={
+        page.heroTitleNoSplit
+          ? page.heroTitle
+          : splitHeroTitle(page.heroTitle)
+      }
       heroLead={page.heroLead}
       heroTitleMaxCh={page.heroTitleMaxCh || "18ch"}
       advantage={page.advantage}

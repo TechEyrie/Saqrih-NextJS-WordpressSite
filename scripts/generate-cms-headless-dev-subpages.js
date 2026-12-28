@@ -18,15 +18,30 @@ const defs = [
   {
     slug: "headless-cms-development",
     title: "Headless CMS Development",
+    metadataTitle: "Best Headless CMS Development Services in Qatar",
     shortDesc:
       "Develop modern headless CMS solutions that deliver content seamlessly across websites, mobile apps, kiosks, and digital platforms.",
     focus: "headless",
-    heroTitle: "Headless CMS\nDevelopment in Qatar",
-    heroLead:
-      "Develop modern headless CMS solutions that deliver content seamlessly across websites, mobile apps, kiosks, and digital platforms.",
-    heroTitleMaxCh: "12ch",
+    heroTitle:
+      "At Saqrih, we offer end-to-end headless CMS solutions that meet the unique needs of a wide range of industries in Doha, Qatar",
+    heroTitleNoSplit: true,
+    heroLead: "",
+    heroTitleMaxCh: "52ch",
     heading2: "One content source, many channels, modern frontends",
     techLine2: "Headless CMS Expertise",
+    extraFaqs: [
+      {
+        question: "What makes Saqrih the best Headless CMS Agency in Qatar?",
+        answer:
+          "Saqrih pairs API-first headless architecture with practical delivery for Qatar and GCC businesses, keeping content fast across web, mobile, and custom apps. Teams get clean content models, third-party integrations, and long-term maintenance without locking into rigid templates.",
+      },
+      {
+        question:
+          "How do I get started with your headless CMS development services in Doha?",
+        answer:
+          "Reach out to us through our website contact form or schedule a consultation call with our team.",
+      },
+    ],
   },
   {
     slug: "cms-implementation-setup",
@@ -352,10 +367,14 @@ function metaDesc(d) {
 const pages = defs.map((d) => ({
   slug: d.slug,
   title: d.title,
+  ...(d.metadataTitle ? { metadataTitle: d.metadataTitle } : {}),
   shortDesc: d.shortDesc,
-  description: metaDesc(d),
+  description: d.metadataTitle
+    ? "Best headless CMS development services in Qatar from Saqrih—API-first content for web, mobile, and digital platforms for businesses in Doha and across the region."
+    : metaDesc(d),
   serviceType: d.title,
   heroTitle: d.heroTitle,
+  ...(d.heroTitleNoSplit ? { heroTitleNoSplit: true } : {}),
   heroLead: d.heroLead,
   heroTitleMaxCh: d.heroTitleMaxCh,
   advantage: {
@@ -369,7 +388,7 @@ const pages = defs.map((d) => ({
     title: "How it works",
     items: processSets[d.focus],
   },
-  faqs: faqsFor(d),
+  faqs: [...faqsFor(d), ...(d.extraFaqs ?? [])],
   faqHeading: "Questions? We have answers",
   faqSubtitle: `Common questions about ${d.title.toLowerCase()} for businesses in Qatar and the wider Middle East.`,
   techCopy: {

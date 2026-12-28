@@ -31,15 +31,30 @@ const defs = [
   {
     slug: "shopify-development",
     title: "Shopify Development",
+    metadataTitle: "Shopify Web Development Services in Qatar",
     shortDesc:
       "Create scalable Shopify stores with custom themes, apps, and checkout experiences.",
     focus: "shopify",
-    heroTitle: "Shopify\nDevelopment in Qatar",
-    heroLead:
-      "Create scalable Shopify stores with custom themes, apps, and checkout experiences built for growth.",
-    heroTitleMaxCh: "10ch",
+    heroTitle:
+      "Saqrih is a Shopify web development agency providing all Shopify ecommerce development services tailored to businesses in Doha and across the region.",
+    heroTitleNoSplit: true,
+    heroLead: "",
+    heroTitleMaxCh: "52ch",
     heading2: "Shopify storefronts that look premium and sell smoothly",
     techLine2: "Shopify Expertise",
+    extraFaqs: [
+      {
+        question: "What makes Saqrih the best Shopify Agency in Qatar?",
+        answer:
+          "At Saqrih, we combine cutting-edge design aesthetics with strategic functionality. As a leading Shopify agency in Doha, Qatar, we focus on creating fast, secure, mobile-optimized, and conversion-driven Shopify websites tailored specifically to the unique market needs of businesses in Qatar.",
+      },
+      {
+        question:
+          "How do I get started with your Shopify development services in Doha?",
+        answer:
+          "Getting started is simple. Reach out to us through our website contact form or schedule a consultation call with our team.",
+      },
+    ],
   },
   {
     slug: "magento-development",
@@ -427,10 +442,14 @@ function metaDesc(d) {
 const pages = defs.map((d) => ({
   slug: d.slug,
   title: d.title,
+  ...(d.metadataTitle ? { metadataTitle: d.metadataTitle } : {}),
   shortDesc: d.shortDesc,
-  description: metaDesc(d),
+  description: d.metadataTitle
+    ? "Shopify web development services in Qatar from Saqrih—custom Shopify stores, themes, apps, and checkout experiences for businesses in Doha and across the region."
+    : metaDesc(d),
   serviceType: d.title,
   heroTitle: d.heroTitle,
+  ...(d.heroTitleNoSplit ? { heroTitleNoSplit: true } : {}),
   heroLead: d.heroLead,
   heroTitleMaxCh: d.heroTitleMaxCh,
   advantage: {
@@ -444,7 +463,7 @@ const pages = defs.map((d) => ({
     title: "How it works",
     items: processSets[d.focus],
   },
-  faqs: faqsFor(d),
+  faqs: [...faqsFor(d), ...(d.extraFaqs ?? [])],
   faqHeading: "Questions? We have answers",
   faqSubtitle: `Common questions about ${d.title.toLowerCase()} for brands in Qatar and the wider Middle East.`,
   techCopy: {
