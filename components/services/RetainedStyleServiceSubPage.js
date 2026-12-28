@@ -39,6 +39,7 @@ export default function RetainedStyleServiceSubPage({
   heroTitle,
   heroLead,
   heroTitleMaxCh = "18ch",
+  heroLeadMaxCh = "56ch",
   heroStats,
   advantage,
   process,
@@ -160,6 +161,7 @@ export default function RetainedStyleServiceSubPage({
           title={heroTitle}
           lead={heroLead}
           titleMaxCh={heroTitleMaxCh}
+          leadMaxCh={heroLeadMaxCh}
           stats={heroStats}
         />
         <SubServiceAdvantage

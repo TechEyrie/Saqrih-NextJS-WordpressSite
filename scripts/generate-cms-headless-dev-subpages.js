@@ -22,11 +22,11 @@ const defs = [
     shortDesc:
       "Develop modern headless CMS solutions that deliver content seamlessly across websites, mobile apps, kiosks, and digital platforms.",
     focus: "headless",
-    heroTitle:
+    heroTitle: "Best Headless CMS\nDevelopment Services in Qatar",
+    heroLead:
       "At Saqrih, we offer end-to-end headless CMS solutions that meet the unique needs of a wide range of industries in Doha, Qatar",
-    heroTitleNoSplit: true,
-    heroLead: "",
-    heroTitleMaxCh: "52ch",
+    heroTitleMaxCh: "14ch",
+    heroLeadMaxCh: "56ch",
     heading2: "One content source, many channels, modern frontends",
     techLine2: "Headless CMS Expertise",
     extraFaqs: [
@@ -377,6 +377,7 @@ const pages = defs.map((d) => ({
   ...(d.heroTitleNoSplit ? { heroTitleNoSplit: true } : {}),
   heroLead: d.heroLead,
   heroTitleMaxCh: d.heroTitleMaxCh,
+  ...(d.heroLeadMaxCh ? { heroLeadMaxCh: d.heroLeadMaxCh } : {}),
   advantage: {
     label: `Why choose Saqrih for ${d.title.toLowerCase()} in Doha`,
     heading: d.heading2,

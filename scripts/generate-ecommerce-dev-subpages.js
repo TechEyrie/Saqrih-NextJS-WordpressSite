@@ -35,11 +35,11 @@ const defs = [
     shortDesc:
       "Create scalable Shopify stores with custom themes, apps, and checkout experiences.",
     focus: "shopify",
-    heroTitle:
+    heroTitle: "Shopify Web Development\nServices in Qatar",
+    heroLead:
       "Saqrih is a Shopify web development agency providing all Shopify ecommerce development services tailored to businesses in Doha and across the region.",
-    heroTitleNoSplit: true,
-    heroLead: "",
-    heroTitleMaxCh: "52ch",
+    heroTitleMaxCh: "14ch",
+    heroLeadMaxCh: "56ch",
     heading2: "Shopify storefronts that look premium and sell smoothly",
     techLine2: "Shopify Expertise",
     extraFaqs: [
@@ -452,6 +452,7 @@ const pages = defs.map((d) => ({
   ...(d.heroTitleNoSplit ? { heroTitleNoSplit: true } : {}),
   heroLead: d.heroLead,
   heroTitleMaxCh: d.heroTitleMaxCh,
+  ...(d.heroLeadMaxCh ? { heroLeadMaxCh: d.heroLeadMaxCh } : {}),
   advantage: {
     label: `Why choose Saqrih for ${d.title.toLowerCase()} in Doha`,
     heading: d.heading2,

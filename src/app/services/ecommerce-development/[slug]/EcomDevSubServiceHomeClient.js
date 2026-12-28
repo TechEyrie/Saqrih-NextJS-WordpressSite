@@ -44,6 +44,7 @@ export default function EcomDevSubServiceHomeClient({ page }) {
       }
       heroLead={page.heroLead}
       heroTitleMaxCh={page.heroTitleMaxCh || "18ch"}
+      heroLeadMaxCh={page.heroLeadMaxCh || "56ch"}
       advantage={page.advantage}
       process={page.process}
       faqs={page.faqs}
