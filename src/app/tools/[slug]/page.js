@@ -92,7 +92,7 @@ export default async function ToolDetailRoute({ params }) {
             name: tool.name,
             description:
               "Interactive scope negotiation for agencies: priced Must / Nice / Out boards, locked proposal links, and client sign-off without spreadsheet chaos.",
-            url: path,
+            url: externalApp ?? path,
             applicationCategory: "BusinessApplication",
           })
         : slug === "eyrie-canvas"

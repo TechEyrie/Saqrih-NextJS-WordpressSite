@@ -30,9 +30,9 @@ function resolveLaunchHref(tool) {
 }
 
 const SCOPEBOARD_LAUNCH_COPY = {
-  eyebrow: "Ready when you are",
-  title: "Replace spreadsheet ping-pong with one priced board",
-  body: "Request early access to Scopeboard, hosted onboarding, workspace setup, and guidance for your first Harbor-style engagement.",
+  eyebrow: "Ready to replace spreadsheet ping-pong?",
+  title: "Open Scopeboard and build your first priced board",
+  body: "Sign up, create a workspace, and run Must / Nice / Out negotiation on one server-priced board, then lock and send a proposal link.",
 };
 
 const EYRIE_CANVAS_LAUNCH_COPY = {
