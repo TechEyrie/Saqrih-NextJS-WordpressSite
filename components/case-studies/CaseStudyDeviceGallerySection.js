@@ -11,6 +11,7 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
   const sectionRef = useRef(null);
   const galleryTitle =
     caseStudy.showcase?.galleryTitle ?? `${caseStudy.name} across devices`;
+  const defaultFrameBg = caseStudy.galleryFrameBg ?? "transparent";
 
   useCaseStudyGsap(() => {
     gsap.utils.toArray(".cs-gallery-item", sectionRef.current).forEach((el, i) => {
@@ -34,7 +35,13 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
   const rest = caseStudy.gallery.filter((item) => !item.featured);
   const restColumns = rest.length
     ? Math.min(4, Math.max(2, rest.length))
-  : 4;
+    : 4;
+  const featuredOddLastSpansFull =
+    featured.length > 0 && featured.length % 2 === 1;
+  const featuredGridClass =
+    featured.length === 3
+      ? "cs-gallery-featured cs-gallery-featured--triple"
+      : "cs-gallery-featured";
 
   return (
     <section
@@ -81,9 +88,14 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
             marginBottom: "clamp(18px, 2.2vw, 28px)",
             alignItems: "stretch",
           }}
-          className="cs-gallery-featured"
+          className={featuredGridClass}
         >
-          {featured.map((item) => (
+          {featured.map((item, index) => {
+            const spansFullRow =
+              featuredOddLastSpansFull &&
+              index === featured.length - 1 &&
+              featured.length !== 3;
+            return (
             <figure
               key={item.src}
               className="cs-gallery-item"
@@ -96,18 +108,24 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
                 display: "flex",
                 flexDirection: "column",
                 height: "100%",
+                ...(spansFullRow ? { gridColumn: "1 / -1" } : null),
               }}
             >
               <div
                 style={{
                   borderRadius: "clamp(10px, 1.2vw, 14px)",
                   overflow: "hidden",
-                  backgroundColor: item.frameBg ?? "transparent",
-                  aspectRatio: "4 / 3",
+                  backgroundColor: item.frameBg ?? defaultFrameBg,
+                  aspectRatio: spansFullRow
+                    ? item.featuredAspectRatio ?? "3 / 2"
+                    : "4 / 3",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   flex: 1,
+                  maxWidth: spansFullRow ? "min(1100px, 100%)" : undefined,
+                  margin: spansFullRow ? "0 auto" : undefined,
+                  width: spansFullRow ? "100%" : undefined,
                 }}
               >
                 <img
@@ -136,7 +154,8 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
                 </figcaption>
               ) : null}
             </figure>
-          ))}
+          );
+          })}
         </div>
 
         <div
@@ -163,7 +182,7 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
                 style={{
                   borderRadius: "clamp(8px, 1vw, 12px)",
                   overflow: "hidden",
-                  backgroundColor: item.frameBg ?? "transparent",
+                  backgroundColor: item.frameBg ?? defaultFrameBg,
                   aspectRatio: "4 / 3",
                   display: "flex",
                   alignItems: "center",
@@ -189,8 +208,18 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
       </div>
 
       <style>{`
+        @media (min-width: 901px) {
+          .cs-gallery-featured--triple {
+            grid-template-columns: repeat(3, 1fr) !important;
+          }
+        }
         @media (max-width: 900px) {
-          .cs-gallery-featured { grid-template-columns: 1fr !important; }
+          .cs-gallery-featured,
+          .cs-gallery-featured--triple { grid-template-columns: 1fr !important; }
+          .cs-gallery-featured .cs-gallery-item,
+          .cs-gallery-featured--triple .cs-gallery-item:last-child {
+            grid-column: 1 / -1 !important;
+          }
           .cs-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; }
         }
         @media (max-width: 520px) {

@@ -7,36 +7,69 @@ import { useCaseStudyGsap } from "../../lib/useCaseStudyGsap";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function StoryBlock({ title, items }) {
+const STORY_COLUMNS = [
+  { title: "The challenge", key: "challenge" },
+  { title: "Our approach", key: "approach" },
+  { title: "What we delivered", key: "outcomes" },
+];
+
+const titleStyle = {
+  margin: 0,
+  color: "#ffffff",
+  fontSize: "clamp(1.2rem, 1.6vw, 1.45rem)",
+  fontWeight: 700,
+  letterSpacing: "-0.02em",
+  lineHeight: 1.28,
+};
+
+const listStyle = {
+  margin: 0,
+  padding: 0,
+  listStyle: "none",
+  display: "flex",
+  flexDirection: "column",
+  gap: "clamp(14px, 1.5vw, 18px)",
+  color: "rgba(255,255,255,0.78)",
+  fontSize: "clamp(0.98rem, 1.08vw, 1.06rem)",
+  lineHeight: 1.68,
+};
+
+function StoryList({ items }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "clamp(14px, 1.6vw, 18px)" }}>
-      <h3
-        style={{
-          margin: 0,
-          color: "#ffffff",
-          fontSize: "clamp(1.2rem, 1.6vw, 1.45rem)",
-          fontWeight: 700,
-          letterSpacing: "-0.02em",
-        }}
-      >
-        {title}
-      </h3>
-      <ul
-        style={{
-          margin: 0,
-          paddingLeft: "1.15rem",
-          display: "flex",
-          flexDirection: "column",
-          gap: "clamp(10px, 1.2vw, 14px)",
-          color: "rgba(255,255,255,0.78)",
-          fontSize: "clamp(0.98rem, 1.08vw, 1.06rem)",
-          lineHeight: 1.72,
-        }}
-      >
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+    <ul style={listStyle}>
+      {items.map((item) => (
+        <li
+          key={item}
+          style={{
+            display: "grid",
+            gridTemplateColumns: "8px 1fr",
+            columnGap: "12px",
+            alignItems: "start",
+          }}
+        >
+          <span
+            aria-hidden
+            style={{
+              width: "6px",
+              height: "6px",
+              marginTop: "0.55em",
+              borderRadius: "50%",
+              background: "rgba(197, 233, 56, 0.88)",
+              justifySelf: "center",
+            }}
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function StoryColumnStack({ title, items }) {
+  return (
+    <div className="cs-story-stack-col">
+      <h3 style={titleStyle}>{title}</h3>
+      <StoryList items={items} />
     </div>
   );
 }
@@ -72,7 +105,7 @@ export default function CaseStudyStorySection({ caseStudy }) {
         boxSizing: "border-box",
       }}
     >
-      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", width: "100%" }}>
         <div className="cs-story-block" style={{ marginBottom: "clamp(48px, 6vw, 72px)" }}>
           <p
             style={{
@@ -111,23 +144,21 @@ export default function CaseStudyStorySection({ caseStudy }) {
           </p>
         </div>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "clamp(32px, 4.5vw, 56px)",
-          }}
-          className="cs-story-grid"
-        >
-          <div className="cs-story-block">
-            <StoryBlock title="The challenge" items={story.challenge} />
-          </div>
-          <div className="cs-story-block">
-            <StoryBlock title="Our approach" items={story.approach} />
-          </div>
-          <div className="cs-story-block">
-            <StoryBlock title="What we delivered" items={story.outcomes} />
-          </div>
+        <div className="cs-story-matrix cs-story-block">
+          {STORY_COLUMNS.map((col) => (
+            <h3 key={`t-${col.key}`} className="cs-story-matrix-title" style={titleStyle}>
+              {col.title}
+            </h3>
+          ))}
+          {STORY_COLUMNS.map((col) => (
+            <StoryList key={`l-${col.key}`} items={story[col.key]} />
+          ))}
+        </div>
+
+        <div className="cs-story-stacks cs-story-block">
+          {STORY_COLUMNS.map((col) => (
+            <StoryColumnStack key={col.key} title={col.title} items={story[col.key]} />
+          ))}
         </div>
 
         {story.quote ? (
@@ -171,8 +202,34 @@ export default function CaseStudyStorySection({ caseStudy }) {
       </div>
 
       <style>{`
+        .cs-story-matrix {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          column-gap: clamp(32px, 4vw, 48px);
+          row-gap: clamp(18px, 2.2vw, 24px);
+          width: 100%;
+        }
+        .cs-story-matrix-title {
+          min-height: 2.65em;
+          align-self: start;
+        }
+        .cs-story-stacks {
+          display: none;
+        }
         @media (max-width: 960px) {
-          .cs-story-grid { grid-template-columns: 1fr !important; }
+          .cs-story-matrix {
+            display: none;
+          }
+          .cs-story-stacks {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(36px, 5vw, 48px);
+          }
+          .cs-story-stack-col {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(16px, 2vw, 22px);
+          }
         }
       `}</style>
     </section>

@@ -456,6 +456,8 @@ export function ToolAudienceSection({
         borderRadius: "18px",
         background: BG_CARD,
         border: `1px solid ${accent}`,
+        minHeight: "100%",
+        boxSizing: "border-box",
       }}
     >
       <h3
@@ -501,23 +503,27 @@ export function ToolAudienceSection({
         background: "linear-gradient(180deg, #142820 0%, #162D24 100%)",
       }}
     >
-      <div
-        ref={ref}
-        style={{
-          maxWidth: "1280px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-          gap: "clamp(20px, 3vw, 32px)",
-        }}
-      >
-        <div style={{ gridColumn: "1 / -1" }}>
-          <SectionEyebrow>Who it is for</SectionEyebrow>
-          <SectionTitle>{audienceTitle}</SectionTitle>
+      <div ref={ref} style={{ maxWidth: "1280px", margin: "0 auto" }}>
+        <SectionEyebrow>Who it is for</SectionEyebrow>
+        <SectionTitle>{audienceTitle}</SectionTitle>
+        <div
+          className="tool-audience-grid"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            gap: "clamp(20px, 3vw, 32px)",
+            alignItems: "stretch",
+          }}
+        >
+          {column("For your agency", forAgency, "rgba(212,255,106,0.25)")}
+          {column("For your clients", forClient, "rgba(255,255,255,0.12)")}
         </div>
-        {column("For your agency", forAgency, "rgba(212,255,106,0.25)")}
-        {column("For your clients", forClient, "rgba(255,255,255,0.12)")}
       </div>
+      <style>{`
+        @media (max-width: 720px) {
+          .tool-audience-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </section>
   );
 }
@@ -698,7 +704,9 @@ export default function ToolCaseStudyExtras({ slug, variant = "full" }) {
       />
       {data.socialProof?.length ? <ToolSocialProofStrip items={data.socialProof} /> : null}
       <ToolTrustSection trustPoints={data.trustPoints} trustTitle={data.trustTitle} />
-      <ToolNotSection notList={data.notList} notTitle={data.notTitle} />
+      {data.notList?.length ? (
+        <ToolNotSection notList={data.notList} notTitle={data.notTitle} />
+      ) : null}
       <ToolFaqSection
         faqs={data.faqs}
         heading={data.faqHeading}

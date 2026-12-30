@@ -12,7 +12,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 function MetaColumn({ label, items }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div
+      className="tool-cs-meta-col"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        minWidth: 0,
+      }}
+    >
       <p
         style={{
           fontWeight: 700,
@@ -30,10 +38,11 @@ function MetaColumn({ label, items }) {
           key={item}
           style={{
             fontWeight: 300,
-            fontSize: "clamp(0.88rem, 1.02vw, 1rem)",
+            fontSize: "clamp(0.82rem, 0.95vw, 0.92rem)",
             color: "rgba(255,255,255,0.92)",
-            lineHeight: 1.55,
+            lineHeight: 1.48,
             margin: 0,
+            overflowWrap: "break-word",
           }}
         >
           {item}
@@ -320,8 +329,9 @@ export default function ToolCaseStudyHeroSection({ caseStudy }) {
             className="tool-cs-meta-grid"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gap: "clamp(24px, 3.2vw, 40px)",
+              gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+              gap: "clamp(20px, 2.8vw, 32px)",
+              alignItems: "start",
             }}
           >
             <MetaColumn label="Industry" items={caseStudy.meta.industry} />
@@ -333,10 +343,15 @@ export default function ToolCaseStudyHeroSection({ caseStudy }) {
       </div>
 
       <style>{`
-        @media (max-width: 620px) {
-          .tool-cs-meta-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        .tool-cs-meta-col {
+          min-width: 0;
         }
-        @media (max-width: 380px) {
+        @media (max-width: 900px) {
+          .tool-cs-meta-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          }
+        }
+        @media (max-width: 520px) {
           .tool-cs-meta-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
