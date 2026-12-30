@@ -7,7 +7,7 @@ import { useCaseStudyGsap } from "../../lib/useCaseStudyGsap";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function CaseStudyShowcaseSection({ caseStudy }) {
+export default function CaseStudyShowcaseSection({ caseStudy, equalLayout = true }) {
   const cardRefs = useRef([]);
   const showcase = caseStudy.showcase ?? {};
 
@@ -29,23 +29,36 @@ export default function CaseStudyShowcaseSection({ caseStudy }) {
     });
   }, [caseStudy.slug]);
 
-  const cards = [
+  const defaultCards = [
     {
       label: "Desktop experience",
       image: caseStudy.images.desktop,
       bg: "#1E3A30",
+      objectFit: "contain",
     },
     {
       label: "Laptop & tablet views",
       image: caseStudy.images.laptop,
       bg: "#1F4638",
+      objectFit: "contain",
     },
     {
       label: "Mobile-first layouts",
       image: caseStudy.images.mobileWhite,
       bg: "#1F4638",
+      objectFit: "contain",
     },
   ];
+
+  const cards =
+    showcase.deviceCards?.length > 0
+      ? showcase.deviceCards.map((card) => ({
+          label: card.label,
+          image: card.image ?? caseStudy.images[card.imageKey],
+          bg: card.bg ?? "#1F4638",
+          objectFit: card.objectFit ?? "contain",
+        }))
+      : defaultCards;
 
   return (
     <section
@@ -88,8 +101,8 @@ export default function CaseStudyShowcaseSection({ caseStudy }) {
           className="cs-showcase-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "1.2fr 1fr 0.85fr",
-            gap: "clamp(16px, 1.8vw, 24px)",
+            gridTemplateColumns: equalLayout ? "repeat(3, 1fr)" : "1.2fr 1fr 0.85fr",
+            gap: "clamp(18px, 2vw, 28px)",
             alignItems: "stretch",
           }}
         >
@@ -103,11 +116,11 @@ export default function CaseStudyShowcaseSection({ caseStudy }) {
                 opacity: 0,
                 backgroundColor: card.bg,
                 borderRadius: "clamp(20px, 2.5vw, 32px)",
-                padding: "clamp(20px, 2.4vw, 32px)",
+                padding: "clamp(22px, 2.6vw, 34px)",
                 display: "flex",
                 flexDirection: "column",
                 gap: "clamp(14px, 1.6vw, 18px)",
-                minHeight: i === 0 ? "clamp(420px, 48vw, 620px)" : "auto",
+                minHeight: equalLayout ? "auto" : i === 0 ? "clamp(420px, 48vw, 620px)" : "auto",
               }}
             >
               <p
@@ -130,6 +143,8 @@ export default function CaseStudyShowcaseSection({ caseStudy }) {
                   justifyContent: "center",
                   overflow: "hidden",
                   borderRadius: "clamp(12px, 1.4vw, 18px)",
+                  minHeight: equalLayout ? "min(360px, 38vw)" : undefined,
+                  maxHeight: equalLayout ? "440px" : undefined,
                 }}
               >
                 <img
@@ -139,8 +154,9 @@ export default function CaseStudyShowcaseSection({ caseStudy }) {
                   decoding="async"
                   style={{
                     width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
+                    height: "auto",
+                    maxHeight: equalLayout ? "100%" : undefined,
+                    objectFit: card.objectFit ?? "contain",
                     display: "block",
                   }}
                 />

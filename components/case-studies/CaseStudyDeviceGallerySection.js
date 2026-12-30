@@ -32,6 +32,9 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
 
   const featured = caseStudy.gallery.filter((item) => item.featured);
   const rest = caseStudy.gallery.filter((item) => !item.featured);
+  const restColumns = rest.length
+    ? Math.min(4, Math.max(2, rest.length))
+  : 4;
 
   return (
     <section
@@ -76,6 +79,7 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
             gridTemplateColumns: "repeat(2, 1fr)",
             gap: "clamp(18px, 2.2vw, 28px)",
             marginBottom: "clamp(18px, 2.2vw, 28px)",
+            alignItems: "stretch",
           }}
           className="cs-gallery-featured"
         >
@@ -89,15 +93,48 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
                 borderRadius: "clamp(18px, 2vw, 24px)",
                 backgroundColor: "#1A3329",
                 border: "1px solid rgba(255,255,255,0.06)",
+                display: "flex",
+                flexDirection: "column",
+                height: "100%",
               }}
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
+              <div
+                style={{
+                  borderRadius: "clamp(10px, 1.2vw, 14px)",
+                  overflow: "hidden",
+                  backgroundColor: item.frameBg ?? "transparent",
+                  aspectRatio: "4 / 3",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flex: 1,
+                }}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: item.objectFit ?? "contain",
+                    display: "block",
+                  }}
+                />
+              </div>
+              {item.caption ? (
+                <figcaption
+                  style={{
+                    marginTop: "12px",
+                    color: "rgba(255,255,255,0.65)",
+                    fontSize: "0.88rem",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {item.caption}
+                </figcaption>
+              ) : null}
             </figure>
           ))}
         </div>
@@ -106,7 +143,7 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
           className="cs-gallery-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
+            gridTemplateColumns: `repeat(${restColumns}, 1fr)`,
             gap: "clamp(14px, 1.6vw, 20px)",
           }}
         >
@@ -122,13 +159,30 @@ export default function CaseStudyDeviceGallerySection({ caseStudy }) {
                 border: "1px solid rgba(255,255,255,0.05)",
               }}
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-                style={{ width: "100%", height: "auto", display: "block" }}
-              />
+              <div
+                style={{
+                  borderRadius: "clamp(8px, 1vw, 12px)",
+                  overflow: "hidden",
+                  backgroundColor: item.frameBg ?? "transparent",
+                  aspectRatio: "4 / 3",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: item.objectFit ?? "contain",
+                    display: "block",
+                  }}
+                />
+              </div>
             </figure>
           ))}
         </div>

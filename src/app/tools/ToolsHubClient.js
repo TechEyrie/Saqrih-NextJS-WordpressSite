@@ -8,6 +8,7 @@ import { Montserrat } from "next/font/google";
 
 import Header from "../../../components/icomat1/Header";
 import FooterSection from "../../../components/icomat1/FooterSection";
+import { installLenisInPageAnchors } from "../../../lib/lenisInPageAnchors";
 import ToolsHubHero from "../../../components/tools/ToolsHubHero";
 import ToolsGrid from "../../../components/tools/ToolsGrid";
 
@@ -47,10 +48,16 @@ export default function ToolsHubClient() {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
     lenis.on("scroll", ScrollTrigger.update);
+    window.__lenis = lenis;
+    const teardownAnchors = installLenisInPageAnchors(lenis, {
+      root: document.getElementById("main-content") ?? document,
+    });
     requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
       if (tickerFn) gsap.ticker.remove(tickerFn);
+      teardownAnchors();
+      if (window.__lenis === lenis) window.__lenis = null;
       lenis?.destroy();
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };

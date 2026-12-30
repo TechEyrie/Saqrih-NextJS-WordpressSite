@@ -47,7 +47,20 @@ export default function HeroScrollDownIndicator({ scrollIndicatorRef, onClick })
 }
 
 export function defaultHeroScrollDownOnClick() {
-  const y = window.scrollY + Math.min(window.innerHeight * 0.88, 900);
+  const lenis = typeof window !== "undefined" ? window.__lenis : null;
+  const scrollY =
+    lenis && typeof lenis.scroll === "number" ? lenis.scroll : window.scrollY;
+  const y = scrollY + Math.min(window.innerHeight * 0.88, 900);
   const maxY = document.documentElement.scrollHeight - window.innerHeight;
-  window.scrollTo({ top: Math.min(y, maxY), behavior: "smooth" });
+  const target = Math.min(y, maxY);
+
+  if (lenis && typeof lenis.scrollTo === "function") {
+    lenis.scrollTo(target, {
+      duration: 1.1,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
+    return;
+  }
+
+  window.scrollTo({ top: target, behavior: "smooth" });
 }

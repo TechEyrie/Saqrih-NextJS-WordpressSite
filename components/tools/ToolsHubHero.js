@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { revealElements } from "../../lib/useRevealOnView";
+import { TOOLS_PARENT } from "../../lib/tools/toolsRegistry";
 
 const LIME = "#d4ff6a";
 
@@ -71,9 +72,7 @@ export default function ToolsHubHero() {
             maxWidth: "52ch",
           }}
         >
-          Product utilities from Saqrih and TechEyrie—focused on real delivery
-          workflows, not slideware. Start with Eyrie Canvas for visual review on
-          live pages.
+          {TOOLS_PARENT.description}
         </p>
       </div>
     </section>

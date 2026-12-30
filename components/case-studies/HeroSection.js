@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HeroScrollDownIndicator, { defaultHeroScrollDownOnClick } from "../icomat1/HeroScrollDownIndicator";
@@ -113,7 +114,7 @@ export default function CaseStudyHeroSection({ caseStudy }) {
                 color: "rgba(197, 233, 56, 0.85)",
               }}
             >
-              Case Study
+              {caseStudy.toolMeta?.heroEyebrow ?? "Case Study"}
             </p>
             <h1
               ref={headingRef}
@@ -142,26 +143,118 @@ export default function CaseStudyHeroSection({ caseStudy }) {
             >
               {caseStudy.heroIntro}
             </p>
-            <a
-              href={caseStudy.siteUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                width: "fit-content",
-                padding: "12px 22px",
-                borderRadius: "999px",
-                border: "1px solid rgba(255,255,255,0.22)",
-                color: "#ffffff",
-                fontSize: "0.92rem",
-                fontWeight: 600,
-                textDecoration: "none",
-              }}
-            >
-              Visit {caseStudy.domain}
-            </a>
+            {caseStudy.toolMeta?.primaryCta ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                  alignItems: "center",
+                }}
+              >
+                {caseStudy.toolMeta.primaryCta.external ? (
+                  <a
+                    href={caseStudy.toolMeta.primaryCta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "13px 24px",
+                      borderRadius: "999px",
+                      background: "#d4ff6a",
+                      color: "#162D24",
+                      fontSize: "0.92rem",
+                      fontWeight: 700,
+                      textDecoration: "none",
+                    }}
+                  >
+                    {caseStudy.toolMeta.primaryCta.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={caseStudy.toolMeta.primaryCta.href}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "13px 24px",
+                      borderRadius: "999px",
+                      background: "#d4ff6a",
+                      color: "#162D24",
+                      fontSize: "0.92rem",
+                      fontWeight: 700,
+                      textDecoration: "none",
+                    }}
+                  >
+                    {caseStudy.toolMeta.primaryCta.label}
+                  </Link>
+                )}
+                {caseStudy.toolMeta.secondaryCta ? (
+                  caseStudy.toolMeta.secondaryCta.external ? (
+                    <a
+                      href={caseStudy.toolMeta.secondaryCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                        padding: "12px 22px",
+                        borderRadius: "999px",
+                        border: "1px solid rgba(255,255,255,0.22)",
+                        color: "#ffffff",
+                        fontSize: "0.92rem",
+                        fontWeight: 600,
+                        textDecoration: "none",
+                      }}
+                    >
+                      {caseStudy.toolMeta.secondaryCta.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={caseStudy.toolMeta.secondaryCta.href}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                        padding: "12px 22px",
+                        borderRadius: "999px",
+                        border: "1px solid rgba(255,255,255,0.22)",
+                        color: "#ffffff",
+                        fontSize: "0.92rem",
+                        fontWeight: 600,
+                        textDecoration: "none",
+                      }}
+                    >
+                      {caseStudy.toolMeta.secondaryCta.label}
+                    </Link>
+                  )
+                ) : null}
+              </div>
+            ) : caseStudy.domain && caseStudy.siteUrl ? (
+              <a
+                href={caseStudy.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  width: "fit-content",
+                  padding: "12px 22px",
+                  borderRadius: "999px",
+                  border: "1px solid rgba(255,255,255,0.22)",
+                  color: "#ffffff",
+                  fontSize: "0.92rem",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                Visit {caseStudy.domain}
+              </a>
+            ) : null}
           </div>
 
           <div ref={mockupRef} style={{ opacity: 0, flex: "1 1 0", minWidth: 0 }}>
@@ -175,9 +268,12 @@ export default function CaseStudyHeroSection({ caseStudy }) {
             >
               <Image
                 src={caseStudy.images.hero}
-                alt={`${caseStudy.name} website responsive mockups`}
-                width={1200}
-                height={900}
+                alt={
+                  caseStudy.images.heroAlt ??
+                  `${caseStudy.name} product screenshots and responsive mockups`
+                }
+                width={1600}
+                height={1200}
                 priority
                 sizes="(max-width: 900px) 100vw, 55vw"
                 style={{

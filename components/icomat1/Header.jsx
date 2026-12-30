@@ -9,14 +9,15 @@ import QuotePhoneInput from "../QuotePhoneInput";
 import { useMeasuredHeight } from "../../lib/useMeasuredHeight";
 import { useHeaderThemeObserver } from "../../lib/useHeaderThemeObserver";
 import { validateQuotePayload } from "../../lib/quoteValidation";
+import { getToolsForMegaMenu } from "../../lib/tools/toolsRegistry";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
-  { label: "Our Services", href: "/#solutions", hasMega: true },
-  { label: "Our Work",     href: "/work" },
-  { label: "Tools",        href: "/tools" },
-  { label: "About Us",     href: "/about-us" },
+  { label: "Our Services", href: "/#solutions", hasMega: true, megaKey: "services" },
+  { label: "Our Work", href: "/work" },
+  { label: "Tools", href: "/tools", hasMega: true, megaKey: "tools" },
+  { label: "About Us", href: "/about-us" },
 ];
 
 const NAV_MONO_LABEL = {
@@ -866,72 +867,310 @@ function ServiceItem({ service, bottomBorder }) {
   );
 }
 
+function ToolMegaItem({ tool }) {
+  return (
+    <Link
+      href={tool.href}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "10px",
+        padding: "clamp(18px, 2vw, 24px) clamp(14px, 1.6vw, 20px)",
+        borderRadius: "14px",
+        textDecoration: "none",
+        transition: "background 0.22s ease",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = "transparent";
+      }}
+    >
+      <p
+        style={{
+          margin: 0,
+          color: "#f8f8f4",
+          fontSize: "clamp(1rem, 1.2vw, 1.12rem)",
+          fontWeight: 600,
+          letterSpacing: "-0.01em",
+          fontFamily: "Inter, Arial, sans-serif",
+        }}
+      >
+        {tool.title}
+      </p>
+      <p
+        style={{
+          margin: 0,
+          color: "rgba(255,255,255,0.55)",
+          fontSize: "0.88rem",
+          lineHeight: 1.55,
+          fontFamily: "Inter, Arial, sans-serif",
+          fontWeight: 400,
+        }}
+      >
+        {tool.desc}
+      </p>
+    </Link>
+  );
+}
+
+function MegaSideCard({ title, subtitle, href, onQuoteClick, quoteMode }) {
+  if (quoteMode) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", padding: "36px 0 36px clamp(24px, 2.5vw, 44px)" }}>
+        <div
+          style={{
+            background: "#f4f1ea",
+            borderRadius: "20px",
+            padding: "36px 32px",
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            width: "100%",
+            minHeight: "200px",
+            border: "1px solid rgba(22,45,36,0.08)",
+          }}
+        >
+          <p
+            style={{
+              color: "#162D24",
+              fontSize: "0.92rem",
+              fontWeight: 500,
+              letterSpacing: "0.04em",
+              textTransform: "uppercase",
+              lineHeight: 1.5,
+              fontFamily: "Inter, Arial, sans-serif",
+              margin: 0,
+            }}
+          >
+            Get a quote
+          </p>
+          <button
+            type="button"
+            aria-label="Get a quote"
+            onClick={() => onQuoteClick?.()}
+            style={{
+              marginTop: "36px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "56px",
+              height: "56px",
+              borderRadius: "50%",
+              background: "#162D24",
+              border: "none",
+              cursor: "pointer",
+              transition: "transform 0.22s, background 0.22s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = "scale(1.12)";
+              e.currentTarget.style.background = "#1f4638";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = "scale(1)";
+              e.currentTarget.style.background = "#162D24";
+            }}
+          >
+            <svg width="24" height="24" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M3 9h12M11 5l4 4-4 4"
+                stroke="#ffffff"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ display: "flex", alignItems: "center", padding: "28px 0 28px clamp(20px, 2.2vw, 36px)" }}>
+      <Link
+        href={href}
+        style={{
+          background: "linear-gradient(145deg, #1F4638 0%, #162D24 100%)",
+          borderRadius: "20px",
+          padding: "clamp(28px, 3vw, 36px) clamp(24px, 2.5vw, 32px)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: "100%",
+          minHeight: "200px",
+          border: "1px solid rgba(200,240,74,0.22)",
+          textDecoration: "none",
+          transition: "border-color 0.22s, transform 0.22s",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = "rgba(200,240,74,0.45)";
+          e.currentTarget.style.transform = "translateY(-2px)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = "rgba(200,240,74,0.22)";
+          e.currentTarget.style.transform = "translateY(0)";
+        }}
+      >
+        <div>
+          <p
+            style={{
+              color: "#c8f04a",
+              fontSize: "0.72rem",
+              fontWeight: 600,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              margin: "0 0 12px",
+              fontFamily: "Inter, Arial, sans-serif",
+            }}
+          >
+            {subtitle}
+          </p>
+          <p
+            style={{
+              color: "#f8f8f4",
+              fontSize: "clamp(1.05rem, 1.2vw, 1.2rem)",
+              fontWeight: 600,
+              lineHeight: 1.4,
+              margin: 0,
+              fontFamily: "Inter, Arial, sans-serif",
+            }}
+          >
+            {title}
+          </p>
+        </div>
+        <span
+          style={{
+            marginTop: "32px",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: "52px",
+            height: "52px",
+            borderRadius: "50%",
+            background: "#c8f04a",
+            alignSelf: "flex-start",
+          }}
+          aria-hidden
+        >
+          <svg width="22" height="22" viewBox="0 0 18 18" fill="none">
+            <path
+              d="M3 9h12M11 5l4 4-4 4"
+              stroke="#162D24"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </Link>
+    </div>
+  );
+}
+
 // ── Mega dropdown ─────────────────────────────────────────────
-function MegaDropdown({ visible, onMouseEnter, onMouseLeave, onQuoteClick }) {
+function MegaDropdown({ visible, variant, onMouseEnter, onMouseLeave, onQuoteClick }) {
   const panelRef = useRef(null);
   useEffect(() => {
     if (!panelRef.current) return;
     if (visible) {
-      gsap.fromTo(panelRef.current,
+      gsap.fromTo(
+        panelRef.current,
         { opacity: 0, y: -16, pointerEvents: "none" },
-        { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.38, ease: "power3.out" }
+        { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.38, ease: "power3.out" },
       );
     } else {
-      gsap.to(panelRef.current, { opacity: 0, y: -10, pointerEvents: "none", duration: 0.24, ease: "power2.in" });
+      gsap.to(panelRef.current, {
+        opacity: 0,
+        y: -10,
+        pointerEvents: "none",
+        duration: 0.24,
+        ease: "power2.in",
+      });
     }
   }, [visible]);
 
+  const tools = getToolsForMegaMenu();
+  const isTools = variant === "tools";
+
   return (
-    <div ref={panelRef} onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}
+    <div
+      ref={panelRef}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       style={{
-        position: "fixed", top: `${HEADER_BAR_HEIGHT}px`, left: 0, right: 0, zIndex: 140,
-        background: "#0a0a09", borderBottom: "1px solid rgba(255,255,255,0.07)",
-        boxShadow: "0 32px 80px rgba(0,0,0,0.6)", opacity: 0, pointerEvents: "none",
+        position: "fixed",
+        top: `${HEADER_BAR_HEIGHT}px`,
+        left: 0,
+        right: 0,
+        zIndex: 140,
+        background: "#0a0a09",
+        borderBottom: "1px solid rgba(255,255,255,0.07)",
+        boxShadow: "0 32px 80px rgba(0,0,0,0.6)",
+        opacity: 0,
+        pointerEvents: "none",
         padding: "clamp(18px, 2.2vw, 28px) clamp(32px, 5vw, 80px)",
       }}
     >
-      <div style={{
-        display: "grid", gridTemplateColumns: "1fr 1fr 1fr 320px",
-        gap: "0 clamp(24px, 3vw, 56px)", maxWidth: "1400px", margin: "0 auto", alignItems: "stretch",
-      }}>
-        <div style={{
-          gridColumn: "1 / 4", display: "grid", gridTemplateColumns: "1fr 1fr 1fr",
-          gap: "0 clamp(24px, 3vw, 56px)",
-          borderRight: "1px solid rgba(255,255,255,0.07)",
-          paddingRight: "clamp(24px, 3vw, 56px)",
-        }}>
-          {SERVICES.map((s, i) => <ServiceItem key={i} service={s} bottomBorder={i < 6} />)}
-        </div>
-        <div style={{ display: "flex", alignItems: "center", padding: "36px 0 36px clamp(24px, 2.5vw, 44px)" }}>
-          <div style={{
-            background: "#f4f1ea", borderRadius: "20px", padding: "36px 32px",
-            display: "flex", flexDirection: "column", justifyContent: "space-between",
-            width: "100%", minHeight: "200px", border: "1px solid rgba(22,45,36,0.08)",
-          }}>
-            <p style={{
-              color: "#162D24", fontSize: "0.92rem", fontWeight: 500,
-              letterSpacing: "0.04em", textTransform: "uppercase", lineHeight: 1.5,
-              fontFamily: "Inter, Arial, sans-serif", margin: 0,
-            }}>Get a quote</p>
-            <button
-              type="button"
-              aria-label="Get a quote"
-              onClick={() => onQuoteClick?.()}
-              style={{
-                marginTop: "36px", display: "inline-flex", alignItems: "center", justifyContent: "center",
-                width: "56px", height: "56px", borderRadius: "50%", background: "#162D24",
-                border: "none", textDecoration: "none", transition: "transform 0.22s, background 0.22s", cursor: "pointer",
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.12)"; e.currentTarget.style.background = "#1f4638"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.background = "#162D24"; }}
-            >
-              <svg width="24" height="24" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M3 9h12M11 5l4 4-4 4" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
+      {isTools ? (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 300px",
+            gap: "0 clamp(24px, 3vw, 48px)",
+            maxWidth: "960px",
+            margin: "0 auto",
+            alignItems: "stretch",
+          }}
+        >
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "clamp(12px, 2vw, 20px)",
+              borderRight: "1px solid rgba(255,255,255,0.07)",
+              paddingRight: "clamp(20px, 2.5vw, 40px)",
+            }}
+          >
+            {tools.map((t) => (
+              <ToolMegaItem key={t.href} tool={t} />
+            ))}
           </div>
+          <MegaSideCard
+            title="View all tools"
+            subtitle="Built by Saqrih"
+            href="/tools"
+          />
         </div>
-      </div>
+      ) : (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr 1fr 320px",
+            gap: "0 clamp(24px, 3vw, 56px)",
+            maxWidth: "1400px",
+            margin: "0 auto",
+            alignItems: "stretch",
+          }}
+        >
+          <div
+            style={{
+              gridColumn: "1 / 4",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr 1fr",
+              gap: "0 clamp(24px, 3vw, 56px)",
+              borderRight: "1px solid rgba(255,255,255,0.07)",
+              paddingRight: "clamp(24px, 3vw, 56px)",
+            }}
+          >
+            {SERVICES.map((s, i) => (
+              <ServiceItem key={i} service={s} bottomBorder={i < 6} />
+            ))}
+          </div>
+          <MegaSideCard quoteMode onQuoteClick={onQuoteClick} />
+        </div>
+      )}
     </div>
   );
 }
@@ -1139,9 +1378,14 @@ function AnimatedMobileMenuLink({ label, href, onClose }) {
 // ── Mobile menu ───────────────────────────────────────────────
 function MobileMenu({ open, onClose, onQuoteClick }) {
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const toolsMenu = getToolsForMegaMenu();
 
   useEffect(() => {
-    if (!open) setServicesOpen(false);
+    if (!open) {
+      setServicesOpen(false);
+      setToolsOpen(false);
+    }
   }, [open]);
 
   // Stop Lenis so the menu can scroll with touch / wheel.
@@ -1236,12 +1480,18 @@ function MobileMenu({ open, onClose, onQuoteClick }) {
         <nav style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           {NAV_ITEMS.map((item) => {
             if (item.hasMega) {
+              const isServices = item.megaKey === "services";
+              const accordionOpen = isServices ? servicesOpen : toolsOpen;
+              const toggleAccordion = isServices
+                ? () => setServicesOpen((v) => !v)
+                : () => setToolsOpen((v) => !v);
+
               return (
                 <div key={item.label}>
                   <button
                     type="button"
-                    aria-expanded={servicesOpen}
-                    onClick={() => setServicesOpen((v) => !v)}
+                    aria-expanded={accordionOpen}
+                    onClick={toggleAccordion}
                     style={{
                       width: "100%",
                       display: "flex",
@@ -1251,7 +1501,7 @@ function MobileMenu({ open, onClose, onQuoteClick }) {
                       padding: "16px 0",
                       background: "none",
                       border: "none",
-                      borderBottom: servicesOpen
+                      borderBottom: accordionOpen
                         ? "1px solid transparent"
                         : "1px solid rgba(255,255,255,0.08)",
                       cursor: "pointer",
@@ -1276,18 +1526,18 @@ function MobileMenu({ open, onClose, onQuoteClick }) {
                         display: "inline-flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        background: servicesOpen ? "#c8f04a" : "rgba(255,255,255,0.06)",
-                        border: servicesOpen
+                        background: accordionOpen ? "#c8f04a" : "rgba(255,255,255,0.06)",
+                        border: accordionOpen
                           ? "1px solid rgba(200,240,74,0.9)"
                           : "1px solid rgba(255,255,255,0.12)",
                         transition: "background 0.25s ease, border-color 0.25s ease, transform 0.25s ease",
-                        transform: servicesOpen ? "rotate(180deg)" : "rotate(0deg)",
+                        transform: accordionOpen ? "rotate(180deg)" : "rotate(0deg)",
                       }}
                     >
                       <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden>
                         <path
                           d="M1 1l5 5 5-5"
-                          stroke={servicesOpen ? "#0a2a12" : "rgba(255,255,255,0.75)"}
+                          stroke={accordionOpen ? "#0a2a12" : "rgba(255,255,255,0.75)"}
                           strokeWidth="1.7"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -1296,7 +1546,7 @@ function MobileMenu({ open, onClose, onQuoteClick }) {
                     </span>
                   </button>
 
-                  {servicesOpen ? (
+                  {accordionOpen ? (
                     <div
                       style={{
                         margin: "4px 0 18px",
@@ -1307,56 +1557,85 @@ function MobileMenu({ open, onClose, onQuoteClick }) {
                         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.04)",
                       }}
                     >
-                      {SERVICES.map((service, index) => (
+                      {(isServices ? SERVICES : toolsMenu).map((entry, index) => {
+                        const href = isServices ? entry.href : entry.href;
+                        const title = isServices ? entry.title : entry.title;
+                        const listLen = isServices ? SERVICES.length : toolsMenu.length;
+                        return (
+                          <Link
+                            key={href}
+                            href={href}
+                            onClick={onClose}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "14px",
+                              padding: "13px 8px",
+                              borderBottom:
+                                index < listLen - 1
+                                  ? "1px solid rgba(255,255,255,0.06)"
+                                  : "none",
+                              textDecoration: "none",
+                            }}
+                          >
+                            <span
+                              style={{
+                                flexShrink: 0,
+                                width: "28px",
+                                color: "rgba(200,240,74,0.75)",
+                                fontSize: "0.68rem",
+                                fontWeight: 600,
+                                letterSpacing: "0.08em",
+                                fontFamily: "Inter, Arial, sans-serif",
+                              }}
+                            >
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span
+                              style={{
+                                flex: 1,
+                                color: "rgba(248,248,244,0.92)",
+                                fontSize: "0.98rem",
+                                fontWeight: 500,
+                                letterSpacing: "-0.015em",
+                                lineHeight: 1.3,
+                                fontFamily: "Inter, Arial, sans-serif",
+                              }}
+                            >
+                              {title}
+                            </span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
+                              <path
+                                d="M3 8h9M8 4l4 4-4 4"
+                                stroke="rgba(200,240,74,0.55)"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </Link>
+                        );
+                      })}
+                      {!isServices ? (
                         <Link
-                          key={service.href}
-                          href={service.href}
+                          href="/tools"
                           onClick={onClose}
                           style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "14px",
-                            padding: "13px 8px",
-                            borderBottom:
-                              index < SERVICES.length - 1
-                                ? "1px solid rgba(255,255,255,0.06)"
-                                : "none",
-                            textDecoration: "none",
-                          }}
-                        >
-                          <span style={{
-                            flexShrink: 0,
-                            width: "28px",
-                            color: "rgba(200,240,74,0.75)",
-                            fontSize: "0.68rem",
+                            display: "block",
+                            marginTop: "8px",
+                            padding: "12px 8px 4px",
+                            color: "#c8f04a",
+                            fontSize: "0.82rem",
                             fontWeight: 600,
                             letterSpacing: "0.08em",
+                            textTransform: "uppercase",
+                            textDecoration: "none",
                             fontFamily: "Inter, Arial, sans-serif",
-                          }}>
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span style={{
-                            flex: 1,
-                            color: "rgba(248,248,244,0.92)",
-                            fontSize: "0.98rem",
-                            fontWeight: 500,
-                            letterSpacing: "-0.015em",
-                            lineHeight: 1.3,
-                            fontFamily: "Inter, Arial, sans-serif",
-                          }}>
-                            {service.title}
-                          </span>
-                          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
-                            <path
-                              d="M3 8h9M8 4l4 4-4 4"
-                              stroke="rgba(200,240,74,0.55)"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
+                          }}
+                        >
+                          View all tools
                         </Link>
-                      ))}
+                      ) : null}
                     </div>
                   ) : null}
                 </div>
@@ -1433,7 +1712,7 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
 
   const [menuOpen,            setMenuOpen]            = useState(false);
   const [hoveredNav,          setHoveredNav]          = useState(null);
-  const [megaOpen,            setMegaOpen]            = useState(false);
+  const [activeMega,          setActiveMega]          = useState(null);
   const [internalQuoteOpen,   setInternalQuoteOpen]   = useState(false);
   const [headerHidden,        setHeaderHidden]        = useState(false);
   const [headerScrolled,      setHeaderScrolled]      = useState(false);
@@ -1455,7 +1734,7 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
 
   // ── Hide/show header on scroll ───────────────────────────────
   useEffect(() => {
-    if (megaOpen || menuOpen || resolvedQuoteOpen) {
+    if (activeMega || menuOpen || resolvedQuoteOpen) {
       setHeaderHidden(false);
       lastScrollYRef.current = typeof window !== "undefined" ? window.scrollY : 0;
       return;
@@ -1479,7 +1758,7 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
     setHeaderScrolled(lastScrollYRef.current > 48);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [megaOpen, menuOpen, resolvedQuoteOpen]);
+  }, [activeMega, menuOpen, resolvedQuoteOpen]);
 
   // ── Section-aware brand theming via data-header + IntersectionObserver ──
   useHeaderThemeObserver(setHeaderTheme, HEADER_BAR_HEIGHT);
@@ -1494,18 +1773,23 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
     const onClick = (e) => {
       const clickedInsideHeader = headerRef.current?.contains(e.target);
       const clickedInsideMega   = megaRef.current?.contains(e.target);
-      if (!clickedInsideHeader && !clickedInsideMega) setMegaOpen(false);
+      if (!clickedInsideHeader && !clickedInsideMega) setActiveMega(null);
     };
     document.addEventListener("mousedown", onClick);
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  const openMega  = () => { clearTimeout(closeTimerRef.current); setMegaOpen(true);  };
-  const closeMega = () => { closeTimerRef.current = setTimeout(() => setMegaOpen(false), 140); };
+  const openMega = (key) => {
+    clearTimeout(closeTimerRef.current);
+    setActiveMega(key);
+  };
+  const closeMega = () => {
+    closeTimerRef.current = setTimeout(() => setActiveMega(null), 140);
+  };
 
   // Derive current theme values — force dark theme when mega is open
-  const showHeaderBlur = headerScrolled && !headerHidden && !megaOpen;
-  const logoTheme = megaOpen || showHeaderBlur
+  const showHeaderBlur = headerScrolled && !headerHidden && !activeMega;
+  const logoTheme = activeMega || showHeaderBlur
     ? HEADER_THEMES.dark
     : (HEADER_THEMES[headerTheme] || HEADER_THEMES.dark);
 
@@ -1573,15 +1857,21 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
             }}>
               {NAV_ITEMS.map((item) => (
                 <div key={item.label}
-                  onMouseEnter={() => { if (item.hasMega) openMega(); setHoveredNav(item.label); }}
-                  onMouseLeave={() => { if (item.hasMega) closeMega(); setHoveredNav(null); }}
+                  onMouseEnter={() => {
+                    if (item.hasMega) openMega(item.megaKey);
+                    setHoveredNav(item.label);
+                  }}
+                  onMouseLeave={() => {
+                    if (item.hasMega) closeMega();
+                    setHoveredNav(null);
+                  }}
                   style={{ position: "relative" }}
                 >
                   <AnimatedNavLink
                     label={item.label}
                     href={item.href}
                     hasMega={item.hasMega}
-                    megaOpen={item.hasMega && megaOpen}
+                    megaOpen={item.hasMega && activeMega === item.megaKey}
                     dimmed={hoveredNav !== null && hoveredNav !== item.label}
                     onHoverStart={setHoveredNav}
                     onHoverEnd={() => setHoveredNav(null)}
@@ -1625,10 +1915,14 @@ export default function Header({ quoteOpen, setQuoteOpen }) {
 
         <div ref={megaRef}>
           <MegaDropdown
-            visible={megaOpen}
-            onMouseEnter={openMega}
+            visible={Boolean(activeMega)}
+            variant={activeMega}
+            onMouseEnter={() => activeMega && openMega(activeMega)}
             onMouseLeave={closeMega}
-            onQuoteClick={() => { setMegaOpen(false); openQuoteDrawer(); }}
+            onQuoteClick={() => {
+              setActiveMega(null);
+              openQuoteDrawer();
+            }}
           />
         </div>
       </div>

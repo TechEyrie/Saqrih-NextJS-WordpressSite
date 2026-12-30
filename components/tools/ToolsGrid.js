@@ -59,8 +59,9 @@ function ToolCard({ tool, featured }) {
         {tool.previewImage ? (
           <Image
             src={tool.previewImage}
-            alt=""
+            alt={`${tool.name} product preview`}
             fill
+            priority={featured}
             sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 40vw"}
             style={{ objectFit: "cover" }}
           />
@@ -163,25 +164,45 @@ function ToolCard({ tool, featured }) {
           >
             Learn more
           </Link>
-          <a
-            href={tool.externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "12px 22px",
-              borderRadius: "999px",
-              background: LIME,
-              color: "#162D24",
-              textDecoration: "none",
-              fontSize: "0.9rem",
-              fontWeight: 600,
-            }}
-          >
-            Launch app
-          </a>
+          {tool.externalUrl?.startsWith("http") ? (
+            <a
+              href={tool.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "12px 22px",
+                borderRadius: "999px",
+                background: LIME,
+                color: "#162D24",
+                textDecoration: "none",
+                fontSize: "0.9rem",
+                fontWeight: 600,
+              }}
+            >
+              Launch app
+            </a>
+          ) : tool.externalUrl ? (
+            <Link
+              href={tool.externalUrl}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "12px 22px",
+                borderRadius: "999px",
+                background: LIME,
+                color: "#162D24",
+                textDecoration: "none",
+                fontSize: "0.9rem",
+                fontWeight: 600,
+              }}
+            >
+              {tool.layout === "case-study" ? "Get access" : "Launch"}
+            </Link>
+          ) : null}
         </div>
       </div>
     </article>

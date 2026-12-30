@@ -72,7 +72,7 @@ export default function CaseStudyStorySection({ caseStudy }) {
         boxSizing: "border-box",
       }}
     >
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
         <div className="cs-story-block" style={{ marginBottom: "clamp(48px, 6vw, 72px)" }}>
           <p
             style={{
@@ -94,7 +94,6 @@ export default function CaseStudyStorySection({ caseStudy }) {
               fontWeight: 700,
               lineHeight: 1.15,
               letterSpacing: "-0.03em",
-              maxWidth: "22ch",
             }}
           >
             {story.storyHeading}
@@ -116,7 +115,7 @@ export default function CaseStudyStorySection({ caseStudy }) {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
-            gap: "clamp(28px, 4vw, 48px)",
+            gap: "clamp(32px, 4.5vw, 56px)",
           }}
           className="cs-story-grid"
         >
