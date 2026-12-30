@@ -72,12 +72,29 @@ function CtaButton({ cta, primary }) {
   );
 }
 
+function resolveHeroFrame(images) {
+  const frame = images?.heroFrame ?? {};
+  return {
+    intrinsic: Boolean(frame.intrinsic),
+    width: frame.width ?? 1600,
+    height: frame.height ?? 1000,
+    aspectRatio: frame.aspectRatio ?? "16 / 10",
+    minHeight: frame.minHeight,
+    objectFit: frame.objectFit ?? "contain",
+    objectPosition: frame.objectPosition ?? "center top",
+    wellBackground:
+      frame.wellBackground ??
+      "linear-gradient(180deg, #243d34 0%, #162D24 100%)",
+  };
+}
+
 export default function ToolCaseStudyHeroSection({ caseStudy }) {
   const headingRef = useRef(null);
   const bodyRef = useRef(null);
   const mockupRef = useRef(null);
   const metaBarRef = useRef(null);
   const { toolMeta } = caseStudy;
+  const heroFrame = resolveHeroFrame(caseStudy.images);
 
   useCaseStudyGsap(() => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -222,27 +239,53 @@ export default function ToolCaseStudyHeroSection({ caseStudy }) {
                 style={{
                   position: "relative",
                   width: "100%",
-                  aspectRatio: "16 / 10",
-                  minHeight: "clamp(280px, 42vw, 520px)",
+                  ...(heroFrame.intrinsic
+                    ? {}
+                    : {
+                        aspectRatio: heroFrame.aspectRatio,
+                        ...(heroFrame.minHeight != null
+                          ? { minHeight: heroFrame.minHeight }
+                          : { minHeight: "clamp(280px, 42vw, 520px)" }),
+                      }),
                   borderRadius: "clamp(12px, 1.4vw, 18px)",
                   overflow: "hidden",
-                  background: "linear-gradient(180deg, #243d34 0%, #162D24 100%)",
+                  background: heroFrame.wellBackground,
+                  lineHeight: 0,
                 }}
               >
-                <Image
-                  src={caseStudy.images.hero}
-                  alt={
-                    caseStudy.images.heroAlt ??
-                    `${caseStudy.name} product screenshots and responsive mockups`
-                  }
-                  fill
-                  priority
-                  sizes="(max-width: 900px) 100vw, min(1320px, 96vw)"
-                  style={{
-                    objectFit: "contain",
-                    objectPosition: "center top",
-                  }}
-                />
+                {heroFrame.intrinsic ? (
+                  <Image
+                    src={caseStudy.images.hero}
+                    alt={
+                      caseStudy.images.heroAlt ??
+                      `${caseStudy.name} product screenshots and responsive mockups`
+                    }
+                    width={heroFrame.width}
+                    height={heroFrame.height}
+                    priority
+                    sizes="(max-width: 900px) 100vw, min(1320px, 96vw)"
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                      display: "block",
+                    }}
+                  />
+                ) : (
+                  <Image
+                    src={caseStudy.images.hero}
+                    alt={
+                      caseStudy.images.heroAlt ??
+                      `${caseStudy.name} product screenshots and responsive mockups`
+                    }
+                    fill
+                    priority
+                    sizes="(max-width: 900px) 100vw, min(1320px, 96vw)"
+                    style={{
+                      objectFit: heroFrame.objectFit,
+                      objectPosition: heroFrame.objectPosition,
+                    }}
+                  />
+                )}
               </div>
             </div>
           </div>
